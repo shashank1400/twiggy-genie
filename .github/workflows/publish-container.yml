@@ -1,0 +1,40 @@
+name: Build and publish Twiggy Genie container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - requirements.txt
+      - backend/**
+      - .github/workflows/publish-container.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: ghcr.io/shashank1400/twiggy-genie
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build from Dockerfile
+        run: docker build --label org.opencontainers.image.source=https://github.com/shashank1400/twiggy-genie -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" .
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name twiggy-test -p 8000:8000 "$IMAGE:$GITHUB_SHA"
+          trap 'docker logs twiggy-test; docker rm -f twiggy-test >/dev/null' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://localhost:8000/health | python -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["restaurants"] == 120 and d["dishes"] == 3000, d'
+          curl --fail --silent http://localhost:8000/ >/dev/null
+      - name: Publish to GitHub Container Registry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+          docker logout ghcr.io
