@@ -1,0 +1,68 @@
+name: Verify public Twiggy Genie
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-live.yml'
+permissions:
+  contents: read
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TWIGGY_LIVE_URL: https://twiggy-genie-production-fda4e9b6.up.railway.app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify public health and HTML
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 60 "$TWIGGY_LIVE_URL/health" > /tmp/twiggy-health.json
+          python -c 'import json; d=json.load(open("/tmp/twiggy-health.json")); assert d=={"ok":True,"restaurants":120,"dishes":3000},d; print(d)'
+          curl --fail --silent --show-error --connect-timeout 15 --max-time 60 "$TWIGGY_LIVE_URL/" > /tmp/twiggy-home.html
+          grep -q 'Twiggy Genie' /tmp/twiggy-home.html
+          echo "Public homepage reachable"
+      - name: Install SDK dependencies
+        run: pip install -r requirements.txt
+      - name: Check authenticated remote MCP and confirmation guard
+        run: python scripts/check_mcp.py "$TWIGGY_LIVE_URL"
+      - name: Install browser test dependencies
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test a fresh browser session
+        run: |
+          python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(viewport={"width":1440,"height":900})
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              page.goto(os.environ["TWIGGY_LIVE_URL"],timeout=60000)
+              page.locator("#auth-submit").click()
+              page.wait_for_selector("#auth-dialog",state="hidden",timeout=60000)
+              page.locator("#chat-input").fill("Order a vegetarian spicy dish under 300, no peanuts, within 30 minutes")
+              page.locator("#send").click()
+              page.wait_for_selector("#approval",state="visible",timeout=60000)
+              page.wait_for_function("!document.querySelector('#send').disabled")
+              assert int(page.locator("#count").text_content())==1
+              assert page.locator("#total").text_content().startswith("₹")
+              page.locator("#confirm-btn").click()
+              page.wait_for_selector("#tracking",state="visible",timeout=60000)
+              page.wait_for_function("!document.querySelector('#send').disabled")
+              assert int(page.locator("#count").text_content())==0
+              page.set_viewport_size({"width":390,"height":844})
+              page.reload()
+              page.wait_for_selector("#auth-dialog",state="hidden",timeout=60000)
+              assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+              assert not errors, errors
+              browser.close()
+              print("PASS: clean browser demo, streaming chat, cart preview, simulated confirmation, order tracking and mobile layout")
+          PY
