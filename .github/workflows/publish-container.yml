@@ -21,14 +21,15 @@ jobs:
     env:
       IMAGE: ghcr.io/shashank1400/twiggy-genie
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Build from Dockerfile
         run: docker build --label org.opencontainers.image.source=https://github.com/shashank1400/twiggy-genie -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" .
       - name: Smoke-test the container
         run: |
           docker run -d --name twiggy-test -p 8000:8000 "$IMAGE:$GITHUB_SHA"
           trap 'docker logs twiggy-test; docker rm -f twiggy-test >/dev/null' EXIT
-          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://localhost:8000/health | python -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["restaurants"] == 120 and d["dishes"] == 3000, d'
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 http://localhost:8000/health -o /tmp/twiggy-health.json
+          python -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["restaurants"] == 120 and d["dishes"] == 3000, d' < /tmp/twiggy-health.json
           curl --fail --silent http://localhost:8000/ >/dev/null
       - name: Publish to GitHub Container Registry
         env:
