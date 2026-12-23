@@ -2,7 +2,7 @@
 
 A full-stack, simulated food-ordering solution for the India AI Open AI Engineer Build brief. The given catalogue contains 120 restaurants in six cities, 3,000 dishes and 40 evaluation intents. All original IDs are preserved. No real money, food delivery, or third-party restaurant orders are involved.
 
-**Verification:** local backend and MCP integration tests pass; end-to-end intent evaluation is reproducible in the no-key deterministic mode. Gemini integration is included but needs an API key and live evaluation. Browser visual smoke check and remote deployment are not yet verified. The supplied starter uses AI-generated code; the contestant must understand, test, adapt, and disclose all AI assistance before submission.
+**Verification:** local backend and MCP integration tests pass; end-to-end intent evaluation is reproducible in the no-key deterministic mode. Gemini integration is included but needs an API key and live evaluation. The public Railway deployment, its HTTPS health/home endpoints, authenticated remote MCP SDK smoke test, and clean Chromium browser ordering flow passed on 23 December 2026. The hosted mode is currently the local deterministic planner; the live Gemini model remains unverified. The supplied starter uses AI-generated code; the contestant must understand, test, adapt, and disclose all AI assistance before submission.
 
 ## Architecture and stack
 
@@ -146,7 +146,7 @@ pip install -r requirements-dev.txt
 python -m playwright install chromium
 python scripts/check_browser.py
 ```
-The environment used to create this package lacked a working Chromium binary and blocked the browser download. JavaScript syntax and asset delivery were verified; the full screenshot/interaction smoke test remains unexecuted. Run it on a browser-capable machine before submission.
+The original local environment lacked a working Chromium binary. The hosted clean-browser interaction smoke test subsequently passed in GitHub Actions: demo signup, streaming chat, cart preview and simulated order confirmation, tracking, mobile overflow and no JavaScript exceptions. See the public verification workflow below.
 
 ## 6. Measured results
 
@@ -171,7 +171,17 @@ One observed failure and improvement: first run missed the case requesting ten p
 
 ## 7. Deploy and submit
 
-See [DEPLOYMENT.md](DEPLOYMENT.md). Includes Dockerfile, Render blueprint with persistent disk (paid service; review charges), GitHub CI and exact environment variables. No account has been connected or public repository created. Do not invent a live URL, claim a successful deployment, or copy a localhost URL into the submission form.
+**Live demo:** https://twiggy-genie-production-fda4e9b6.up.railway.app
+
+**MCP endpoint:** https://twiggy-genie-production-fda4e9b6.up.railway.app/mcp (per-user bearer token from `POST https://twiggy-genie-production-fda4e9b6.up.railway.app/api/eval/token`).
+
+**Health:** https://twiggy-genie-production-fda4e9b6.up.railway.app/health returned 120 restaurants and 3,000 dishes. **API docs:** https://twiggy-genie-production-fda4e9b6.up.railway.app/docs.
+
+Railway deployment uses the Dockerfile, an authenticated project-scoped Railway CLI deployment workflow, port 8000, `PUBLIC_BASE_URL`, and a persistent SQLite volume at `/app/runtime`. The credential is an encrypted repository Actions secret, never a committed file. Serverless idle sleeping is enabled to conserve trial credits. No card or payment was used for the deployment. The trial is finite; continued availability through 31 January must be monitored and a free plan transition verified, not assumed.
+
+[Deployment workflow](https://github.com/shashank1400/twiggy-genie/actions/runs/51274240298) passed. [Independent public verification](https://github.com/shashank1400/twiggy-genie/actions/runs/51274844876) passed: exact catalogue sizes, public HTML, all eight MCP tool names, safe spicy vegetarian option under ₹300 within 30 min, invalid confirmation rejected, fresh-browser simulated ordering and mobile layout. The hosted smoke test was local-planner mode, not a full Gemini evaluation.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for reproducible setup and hosting limitations.
 
 ## 8. Feature status
 
@@ -179,7 +189,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md). Includes Dockerfile, Render blueprint with p
 |--|--|
 | M1 Auth and data model | Implemented, tested |
 | M2 Commerce API + lifecycle | Implemented, tested |
-| M3 Remote-compatible MCP | Exact eight typed tools, authenticated local HTTP SDK client tested; public URL and Inspector pending |
+| M3 Remote-compatible MCP | Exact eight typed tools, authenticated local and public HTTP SDK client checked; Inspector UI pending |
 | M4 Genie agent | Local orchestration, multi-turn edits, clarification and human-confirmation gate tested; Gemini interpretation code included, live API test pending |
 | M5 Guardrails | Code-level diet/allergen/budget/open/confirmation and data injection safeguards tested; no food cross-contact certification |
 | M6 Eval | Reproducible results for 40 intents in local mode; live LLM evaluation pending |
@@ -187,7 +197,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md). Includes Dockerfile, Render blueprint with p
 | G2 Preference memory | Last successful dish ("my usual") stored per user and rechecked |
 | G3 Live tracking | Authenticated SSE status events pushed into chat; browser polling fallback |
 | Voice bonus | Browser Web Speech input/output implemented; browser compatibility and microphone access unverified |
-| Public hosting | Not yet deployed |
+| Public hosting | Deployed on Railway; independent public HTTPS, remote MCP and browser smoke passed (23 Dec); January uptime not guaranteed |
 
 ## 9. Technical decisions and limitations
 
@@ -202,4 +212,4 @@ See [DEPLOYMENT.md](DEPLOYMENT.md). Includes Dockerfile, Render blueprint with p
 
 ## AI usage log
 
-22 December 2026: ChatGPT-assisted initial design, implementation of commerce backend, MCP tools, local and Gemini planners, Genie UI, confirmation state machine, testing, evaluation, documentation and deployment configuration. AI inspected the official dataset, ran integration/eval scripts, identified a real failure and improved alternative handling. Gemini and browser were not run successfully in this environment. Contestant should record their own verification and modifications, test real Gemini and the deployed endpoint, and disclose the AI assistance truthfully. Do not claim sole unaided authorship.
+22 December 2026: ChatGPT-assisted initial design, implementation of commerce backend, MCP tools, local and Gemini planners, Genie UI, confirmation state machine, testing, evaluation, documentation and deployment configuration. AI inspected the official dataset, ran integration/eval scripts, identified a real failure and improved alternative handling. Gemini and browser were not run successfully in the original local environment. 23 December 2026: ChatGPT assisted repository publication, configuring Railway with a project-scoped deployment token, persistent volume, public HTTPS, CI container build and public smoke tests. The public health, remote MCP SDK, and clean browser ordering tests passed. Gemini provider integration remains untested. Contestant should record their own verification and modifications, test real Gemini, and disclose AI assistance truthfully. Do not claim sole unaided authorship.
