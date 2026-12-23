@@ -1,0 +1,5 @@
+fastapi==0.141.1
+mcp==1.29.0
+uvicorn
+httpx
+python-dotenv

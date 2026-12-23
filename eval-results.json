@@ -1,0 +1,787 @@
+{
+  "mode": "local_demo",
+  "summary": {
+    "intents": 40,
+    "successes": 36,
+    "task_success_rate": 0.9,
+    "constraint_violations": 0,
+    "average_tool_calls": 5.38,
+    "average_latency_ms": 289.7,
+    "total_cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "planner_modes": [
+      "local"
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Mysore Masala Dosa (Regular). Total ₹272; estimated delivery 23 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 478.6,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Sprouts Chaat (Special). Total ₹483; estimated delivery 32 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 381.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Medu Vada (Special) (₹341 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 239.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 4,
+      "intent": "something nice",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "What would you prefer — a particular dish or cuisine, something mild or spicy, or a budget?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 133.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 5,
+      "intent": "order 10 paneer biryanis for the office",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Chilli Paneer (Regular) (₹341 each). 10 would cost ₹3410; this is above your ₹400 limit. This would exceed ₹2,000 and require two explicit confirmations. Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 5,
+      "turns": 1,
+      "latency_ms": 403.5,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Medu Vada (₹341 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 220.7,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Dabeli (Large). Total ₹92; estimated delivery 23 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 385.2,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "2 × Hyderabadi Chicken Biryani. Total ₹462; estimated delivery 45 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 362.7,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Millet Khichdi (Special). Total ₹270; estimated delivery 34 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 460.3,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Veg Dum Biryani (Combo) (₹286 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 224.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 11,
+      "intent": "make it two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "Your cart is empty. Which dish would you like to add?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 106.3,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Medu Vada (Special) (₹341 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 275.3,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Gulab Jamun (Regular). Total ₹148; estimated delivery 28 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 502.9,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Dabeli. Total ₹204; estimated delivery 33 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 464.7,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "success": false,
+      "violations": [],
+      "failure_reasons": [
+        "expected preview followed by confirmed order"
+      ],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Chicken Kathi Roll (Combo) (₹115 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 4,
+      "turns": 1,
+      "latency_ms": 214.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 16,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Millet Khichdi. Total ₹322; estimated delivery 45 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 356.7,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 17,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Idli Sambar (Regular) (₹286 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 228.2,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 18,
+      "intent": "make it two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "Your cart is empty. Which dish would you like to add?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 102.1,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 19,
+      "intent": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Dabeli (Large) (₹92 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 251.2,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 20,
+      "intent": "a dessert under 150",
+      "success": false,
+      "violations": [],
+      "failure_reasons": [
+        "no matching order prepared"
+      ],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Pani Puri (₹136 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 224.9,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 21,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Pani Puri. Total ₹143; estimated delivery 23 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 420.1,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 22,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "2 × Hyderabadi Chicken Biryani (Large). Total ₹456; estimated delivery 31 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 350.3,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 23,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Idli Sambar (Regular). Total ₹286; estimated delivery 26 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 342.1,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 24,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Medu Vada (Special) (₹341 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 237.5,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 25,
+      "intent": "make it two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "Your cart is empty. Which dish would you like to add?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 87.5,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 26,
+      "intent": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Sprouts Chaat (Special) (₹483 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 220.1,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 27,
+      "intent": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Gulab Jamun (Large). Total ₹126; estimated delivery 41 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 337.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 28,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Veg Dum Biryani (Combo). Total ₹286; estimated delivery 28 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 383.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 29,
+      "intent": "chicken biryani for two",
+      "success": false,
+      "violations": [],
+      "failure_reasons": [
+        "expected preview followed by confirmed order"
+      ],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Chicken Kathi Roll (₹136 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 5,
+      "turns": 1,
+      "latency_ms": 285.9,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 30,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Medu Vada (Special). Total ₹341; estimated delivery 26 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 402.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 31,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Dabeli (Large) (₹92 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 231.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 32,
+      "intent": "make it two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "Your cart is empty. Which dish would you like to add?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 123.7,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 33,
+      "intent": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Pani Puri (₹143 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 218.8,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 34,
+      "intent": "a dessert under 150",
+      "success": false,
+      "violations": [],
+      "failure_reasons": [
+        "no matching order prepared"
+      ],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Millet Khichdi (₹322 each). 1 would cost ₹322; this is above your ₹150 limit. Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 284.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 35,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Idli Sambar (Regular). Total ₹286; estimated delivery 26 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 385.4,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 36,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo). Total ₹456; estimated delivery 58 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 343.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 37,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "preview",
+      "final_outcome": "placed",
+      "reply": "1 × Medu Vada. Total ₹341; estimated delivery 26 min. Review your cart and say yes to confirm.",
+      "tool_calls": 9,
+      "turns": 2,
+      "latency_ms": 367.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 38,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Sprouts Chaat (Special) (₹483 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 224.9,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 39,
+      "intent": "make it two",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "clarify",
+      "final_outcome": "clarify",
+      "reply": "Your cart is empty. Which dish would you like to add?",
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 104.8,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": 40,
+      "intent": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failure_reasons": [],
+      "initial_outcome": "no_match",
+      "final_outcome": "no_match",
+      "reply": "I couldn't find your exact request safely. An available alternative is Veg Dum Biryani (Combo) (₹286 each). Would you like an alternative? I haven't changed your cart.",
+      "tool_calls": 3,
+      "turns": 1,
+      "latency_ms": 224.0,
+      "planner_modes": [
+        "local"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  ]
+}

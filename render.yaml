@@ -1,0 +1,22 @@
+# Paid single-instance service with persistent disk. Review costs before applying.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: twiggy-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TWIGGY_DB
+        value: /var/data/twiggy.sqlite3
+      - key: ENABLE_EVAL_TOKEN
+        value: "true"
+      - key: GENIE_PLANNER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
