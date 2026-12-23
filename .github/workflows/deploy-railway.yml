@@ -1,0 +1,36 @@
+name: Deploy Twiggy Genie to Railway
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-railway.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twiggy-genie-railway-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install official Railway CLI
+        run: npm install --global @railway/cli
+      - name: Deploy application from source
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          CI: 'true'
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "RAILWAY_TOKEN repository secret is required."
+            exit 1
+          fi
+          railway up --service twiggy-genie --ci
